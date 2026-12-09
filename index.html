@@ -205,6 +205,17 @@
     .form-field label { font-weight: 700; }
     .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 6px; color: var(--ink); background: var(--white); font: inherit; }
     .form-field textarea { min-height: 118px; resize: vertical; }
+    .purpose-fields { min-width: 0; margin: 0; padding: 18px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; }
+    .purpose-fields legend { padding-inline: 8px; color: var(--white); font-weight: 800; }
+    .form-hint { margin: 0; color: #cbd5e1; font-size: .88rem; }
+    .privacy-notice { margin: 0; padding: 12px 14px; border-left: 3px solid var(--teal-light); color: #d7e9f5; background: rgba(255,255,255,.06); font-size: .9rem; }
+    .form-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .contact-panel .form-status[data-state="error"] { color: #fecaca; }
+    .contact-panel .form-status[data-state="success"] { color: #bbf7d0; }
+    .enquiry-success { display: grid; gap: 12px; padding: 16px; border: 1px solid rgba(187,247,208,.5); border-radius: 10px; color: #dcfce7; background: rgba(22,101,52,.24); }
+    .enquiry-success[hidden] { display: none; }
+    .turnstile-field[hidden] { display: none; }
+    .enquiry-form button:disabled { cursor: wait; opacity: .7; }
     .privacy-consent { display: flex; gap: 10px; align-items: flex-start; }
     .privacy-consent input { width: 18px; height: 18px; margin-top: 4px; flex: 0 0 auto; }
     .form-note { min-height: 28px; margin-top: 16px; color: #bae6fd; }
@@ -262,6 +273,7 @@
       .course-table th { border-bottom: 0; }
       .course-table td { border-top: 0; }
       .contact-panel { align-items: flex-start; grid-template-columns: 1fr; padding: 24px; }
+      .purpose-fields { padding: 14px; }
       .footer-grid { grid-template-columns: 1fr; gap: 24px; }
       .nav-row { gap: 8px; }
       .brand { gap: 7px; }
@@ -328,7 +340,7 @@
           <p class="hero-copy">Live, project-based online training in AutoCAD, SolidWorks, ANSYS FEA and Revit MEP — one focused hour a day, taught in Hindi, Gujarati or English.</p>
           <div class="button-row">
             <a class="button button-primary" href="#courses">Explore Courses</a>
-            <a class="button button-dark-outline" href="#enquiry">Book a Demo</a>
+            <a class="button button-dark-outline" href="#enquiry" data-enquiry-purpose="book_demo">Book a Demo</a>
           </div>
           <ul class="hero-points">
             <li>1 lecture a day · 1 hour</li>
@@ -360,7 +372,7 @@
       </div>
       <div class="container about-benefits">
         <article class="about-benefit"><h3>Online batch</h3><p>One live lecture per day, one hour per lecture, plus a separate doubt-solving session.</p></article>
-        <article class="about-benefit"><h3>One-to-one batch</h3><p>Prefer individual attention? A one-to-one batch is available for every course.</p></article>
+        <article class="about-benefit"><h3>One-to-one batch</h3><p>Prefer individual attention? A one-to-one batch is available for every course.</p><a class="catalogue-link" href="#enquiry" data-enquiry-purpose="one_to_one_training">Ask about one-to-one training <span aria-hidden="true">→</span></a></article>
         <article class="about-benefit"><h3>Course duration</h3><p>Duration varies by course - from 30 days for AutoCAD to 3.5 months for SolidWorks Complete.</p></article>
       </div>
       <div class="container"><a class="about-catalogue-link" href="#courses">COURSE CATALOGUE</a></div>
@@ -386,7 +398,7 @@
                 </div>
                 <div class="catalogue-actions">
                   <a class="button button-primary" href="#course-details">View course details</a>
-                  <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="AutoCAD 2D Drafting &amp; Design">Join the first batch <span aria-hidden="true">→</span></a>
+                  <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">Join the first batch <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </div>
@@ -400,21 +412,21 @@
                 <h4>Revit MEP Plumbing</h4>
                 <p>Model plumbing systems with fixtures, pipe routing, schedules and coordinated documentation.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="Revit MEP Plumbing">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP Plumbing">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">BIM · HVAC</p>
                 <h4>Revit MEP HVAC</h4>
                 <p>Work with HVAC equipment, duct systems, fittings, schedules and coordinated documentation.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="Revit MEP HVAC">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP HVAC">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">BIM · Coordination</p>
                 <h4>Navisworks Manage – BIM Coordination</h4>
                 <p>Learn model aggregation, selection tree workflows, clash detection and grouping, viewpoints and clash reporting.</p>
                 <div class="course-chip-row"><span class="course-chip">1 month</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="Navisworks Manage – BIM Coordination">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Navisworks Manage – BIM Coordination">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
             </div>
           </section>
@@ -427,21 +439,21 @@
                 <h4>SolidWorks Foundation</h4>
                 <p>Build foundational mechanical design skills through practical SolidWorks course work.</p>
                 <div class="course-chip-row"><span class="course-chip">2 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="SolidWorks Foundation">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Foundation">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">Mechanical design</p>
                 <h4>SolidWorks Advanced</h4>
                 <p>Continue into advanced mechanical design workflows and practical project work.</p>
                 <div class="course-chip-row"><span class="course-chip">2 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="SolidWorks Advanced">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Advanced">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">Engineering simulation</p>
                 <h4>ANSYS FEA</h4>
                 <p>Explore finite element analysis training and the existing ANSYS course syllabus.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-whatsapp data-course="ANSYS FEA">Ask about this course <span aria-hidden="true">→</span></a>
+                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="ANSYS FEA">Ask about this course <span aria-hidden="true">→</span></a>
               </article>
             </div>
           </section>
@@ -464,8 +476,8 @@
             <div class="meta-card"><strong>Software Requirements</strong><span>AutoCAD version and system requirements to be confirmed</span></div>
           </div>
           <div class="button-row">
-            <a class="button button-primary" href="#enquiry">JOIN THE FIRST AUTOCAD BATCH</a>
-            <a class="button button-dark-outline" href="#enquiry" data-whatsapp data-course="AutoCAD 2D Drafting &amp; Design">Enquire on WhatsApp</a>
+            <a class="button button-primary" href="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">JOIN THE FIRST AUTOCAD BATCH</a>
+            <a class="button button-dark-outline" href="#enquiry" data-enquiry-purpose="course_information" data-course="AutoCAD 2D Drafting &amp; Design">Enquire about AutoCAD</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -641,31 +653,210 @@
       <div class="container contact-panel">
         <div>
           <p class="eyebrow">Join the next batch</p>
-          <h2>Choose a course and join a batch</h2>
+          <h2>Smart enquiry &amp; registration</h2>
           <p>Ask about AutoCAD, Revit MEP, Navisworks, SolidWorks or ANSYS FEA course details, fees and upcoming batch availability.</p>
           <p class="contact-details"><strong>Email:</strong> <a href="mailto:shrucadbimacademy@gmail.com">shrucadbimacademy@gmail.com</a><br><strong>Phone:</strong> <a href="tel:+919429232310">+91 94292 32310</a></p>
-          <p class="copy-muted">Choose email or WhatsApp to open a prefilled message. Review and send it in that app; this website does not store enquiries.</p>
+          <p class="copy-muted">Use the form for demos, course information, fees, batch availability or registration. A registration request is not an admission confirmation; admission follows verification by the academy.</p>
         </div>
         <form class="enquiry-form" id="enquiry">
-          <div class="form-field"><label for="enquiry-name">Name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="form-field"><label for="enquiry-email">Email</label><input id="enquiry-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="form-field"><label for="enquiry-phone">Phone number</label><input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div class="form-field"><label for="enquiry-course">Course you're interested in</label><select id="enquiry-course" name="course">
-            <option>AutoCAD 2D Drafting &amp; Design</option>
-            <option>Revit MEP Plumbing</option>
-            <option>Revit MEP HVAC</option>
-            <option>Navisworks Manage – BIM Coordination</option>
-            <option>SolidWorks Foundation</option>
-            <option>SolidWorks Advanced</option>
-            <option>ANSYS FEA</option>
-          </select></div>
-          <div class="form-field"><label for="enquiry-message">Your enquiry</label><textarea id="enquiry-message" name="message" rows="4" required>Please share the current course syllabus, fees and next batch details.</textarea></div>
-          <div class="button-row enquiry-actions">
-            <button class="button button-primary" type="submit">Send by Email</button>
-            <a class="button button-dark-outline" id="whatsapp-enquiry" href="#enquiry" data-whatsapp>Send by WhatsApp</a>
+          <div class="enquiry-grid">
+            <div class="form-field">
+              <label for="enquiry-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="enquiry-name" name="fullName" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="enquiry-phone">Mobile number with country code <span aria-hidden="true">*</span></label>
+              <input id="enquiry-phone" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 94292 32310" maxlength="24" required>
+            </div>
+            <div class="form-field">
+              <label for="enquiry-email">Email address <span id="email-required-marker" aria-hidden="true" hidden>*</span></label>
+              <input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254">
+            </div>
+            <div class="form-field">
+              <label for="enquiry-purpose">What would you like to do? <span aria-hidden="true">*</span></label>
+              <select id="enquiry-purpose" name="purpose" required>
+                <option value="">Choose an option</option>
+                <option value="book_demo">Book a Free Demo</option>
+                <option value="course_information">Course Information</option>
+                <option value="fee_enquiry">Fee Enquiry</option>
+                <option value="batch_availability">Batch Availability</option>
+                <option value="student_registration">Student Registration</option>
+                <option value="one_to_one_training">One-to-One Training</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="enquiry-course">Course selection <span aria-hidden="true">*</span></label>
+              <select id="enquiry-course" name="course" required>
+                <option value="">Choose a course</option>
+              </select>
+            </div>
           </div>
-          <p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p>
+
+          <fieldset class="purpose-fields" data-purpose-fields="book_demo" hidden>
+            <legend>Free demo preferences</legend>
+            <div class="enquiry-grid">
+              <div class="form-field">
+                <label for="demo-date">Preferred demo date <span aria-hidden="true">*</span></label>
+                <input id="demo-date" name="demoDate" type="date" data-required>
+              </div>
+              <div class="form-field">
+                <label for="demo-time">Preferred time slot <span aria-hidden="true">*</span></label>
+                <select id="demo-time" name="demoTime" data-required>
+                  <option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="demo-mode">Online or offline <span aria-hidden="true">*</span></label>
+                <select id="demo-mode" name="trainingMode" data-required>
+                  <option value="">Choose a mode</option><option>Online</option><option>Offline</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="demo-message">Additional message</label>
+                <textarea id="demo-message" name="message" rows="3" maxlength="2000"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-fields" data-purpose-fields="course_information" hidden>
+            <legend>Course information</legend>
+            <div class="enquiry-grid">
+              <div class="form-field full">
+                <label for="course-education">Current education or qualification</label>
+                <input id="course-education" name="education" type="text" maxlength="160">
+              </div>
+              <div class="form-field full">
+                <label for="course-questions">Questions about the course</label>
+                <textarea id="course-questions" name="questions" rows="3" maxlength="2000"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-fields" data-purpose-fields="fee_enquiry" hidden>
+            <legend>Fee enquiry</legend>
+            <div class="enquiry-grid">
+              <div class="form-field">
+                <label for="fee-training-type">Training type <span aria-hidden="true">*</span></label>
+                <select id="fee-training-type" name="trainingType" data-required>
+                  <option value="">Choose a training type</option><option>Group training</option><option>One-to-one training</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="fee-batch">Preferred batch</label>
+                <select id="fee-batch" name="preferredBatch">
+                  <option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="fee-questions">Additional questions</label>
+                <textarea id="fee-questions" name="questions" rows="3" maxlength="2000"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-fields" data-purpose-fields="batch_availability" hidden>
+            <legend>Batch availability</legend>
+            <div class="enquiry-grid">
+              <div class="form-field">
+                <label for="batch-time">Preferred batch timing <span aria-hidden="true">*</span></label>
+                <select id="batch-time" name="preferredBatchTiming" data-required>
+                  <option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option><option>Flexible</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="joining-date">Preferred joining date</label>
+                <input id="joining-date" name="preferredJoiningDate" type="date">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-fields" data-purpose-fields="student_registration" hidden>
+            <legend>Student registration request</legend>
+            <div class="enquiry-grid">
+              <div class="form-field">
+                <label for="registration-education">Educational qualification <span aria-hidden="true">*</span></label>
+                <input id="registration-education" name="education" type="text" maxlength="160" data-required>
+              </div>
+              <div class="form-field">
+                <label for="registration-organization">College or company name</label>
+                <input id="registration-organization" name="organization" type="text" maxlength="160">
+              </div>
+              <div class="form-field">
+                <label for="registration-city">City <span aria-hidden="true">*</span></label>
+                <input id="registration-city" name="city" type="text" maxlength="120" data-required>
+              </div>
+              <div class="form-field">
+                <label for="registration-batch">Preferred batch timing <span aria-hidden="true">*</span></label>
+                <select id="registration-batch" name="preferredBatchTiming" data-required>
+                  <option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option><option>Flexible</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="registration-mode">Training mode <span aria-hidden="true">*</span></label>
+                <select id="registration-mode" name="trainingMode" data-required>
+                  <option value="">Choose a mode</option><option>Online</option><option>Offline</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="registration-level">Previous CAD/BIM knowledge <span aria-hidden="true">*</span></label>
+                <select id="registration-level" name="skillLevel" data-required>
+                  <option value="">Choose your level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                </select>
+              </div>
+              <div class="privacy-consent full">
+                <input id="registration-agreement" name="detailsConfirmed" type="checkbox" value="yes" data-required>
+                <label for="registration-agreement">I confirm that the information provided is correct. I understand this is a registration request, not confirmed admission. Admission depends on verification, fee confirmation and batch availability.</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="purpose-fields" data-purpose-fields="one_to_one_training" hidden>
+            <legend>One-to-one training</legend>
+            <div class="enquiry-grid">
+              <div class="form-field full">
+                <label for="one-to-one-schedule">Preferred schedule <span aria-hidden="true">*</span></label>
+                <input id="one-to-one-schedule" name="preferredSchedule" type="text" placeholder="Days and times that work for you" maxlength="160" data-required>
+              </div>
+              <div class="form-field">
+                <label for="one-to-one-mode">Training mode <span aria-hidden="true">*</span></label>
+                <select id="one-to-one-mode" name="trainingMode" data-required>
+                  <option value="">Choose a mode</option><option>Online</option><option>Offline</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="one-to-one-level">Current skill level <span aria-hidden="true">*</span></label>
+                <select id="one-to-one-level" name="skillLevel" data-required>
+                  <option value="">Choose your level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="one-to-one-objectives">Learning objectives <span aria-hidden="true">*</span></label>
+                <textarea id="one-to-one-objectives" name="learningObjectives" rows="3" maxlength="2000" data-required></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-field form-honeypot" aria-hidden="true">
+            <label for="enquiry-website">Leave this field empty</label>
+            <input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="privacy-notice">Your details will be used to respond to this request and, when the backend is configured, recorded in the academy enquiry sheet and sent to the academy for follow-up. Cloudflare Turnstile may process a spam-protection check when enabled. The website does not save form details in your browser. Student registration is a request only, not an admission confirmation.</p>
+          <div class="form-field turnstile-field full" id="turnstile-container" hidden>
+            <span>Spam protection</span>
+            <div id="turnstile-widget"></div>
+          </div>
+          <div class="button-row enquiry-actions">
+            <button class="button button-primary" id="enquiry-submit" type="submit">Submit Enquiry</button>
+            <button class="button button-dark-outline" id="whatsapp-enquiry" type="button">Send by WhatsApp instead</button>
+            <button class="button button-dark-outline" id="email-enquiry" type="button">Create Email Draft</button>
+          </div>
+          <p class="form-status" id="enquiry-status" role="status" aria-live="polite" data-state="idle"></p>
+          <div class="enquiry-success" id="enquiry-success" role="status" hidden>
+            <p id="enquiry-success-message"></p>
+            <a class="button button-dark-outline" id="success-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Continue in WhatsApp</a>
+          </div>
         </form>
+        <iframe id="submission-frame" name="submission-frame" title="Enquiry submission response" hidden></iframe>
       </div>
     </section>
     <dialog id="project-lightbox" aria-labelledby="lightbox-title">
@@ -702,7 +893,7 @@
       <div class="footer-actions">
         <h2>Explore</h2>
         <a class="footer-action-link footer-action-primary" href="#courses">View all courses</a>
-        <a class="footer-action-link" href="#enquiry">Enquire about a batch</a>
+        <a class="footer-action-link" href="#enquiry" data-enquiry-purpose="batch_availability">Enquire about a batch</a>
       </div>
       <p class="footer-copy">© 2026 Shru CAD &amp; BIM Academy</p>
     </div>
@@ -731,47 +922,331 @@
         navToggle.focus();
       }
     });
-    const WHATSAPP_PHONE = "919429232310";
+    // Configure the public Apps Script endpoint after deploying backend/Code.gs. Never put secrets here.
+    const ENQUIRY_CONFIG = Object.assign({
+      submissionEndpoint: "",
+      responseOrigin: "https://script.googleusercontent.com",
+      turnstileSiteKey: "",
+      whatsappPhone: "919429232310",
+      academyEmail: "shrucadbimacademy@gmail.com",
+      responseTimeoutMs: 25000
+    }, window.SHURU_ENQUIRY_CONFIG || {});
     const enquiryForm = document.getElementById("enquiry");
-    const enquiryCourse = document.getElementById("enquiry-course");
-    const enquiryMessage = document.getElementById("enquiry-message");
     const enquiryStatus = document.getElementById("enquiry-status");
-    function getEnquiryFields() {
-      return {
-        name: document.getElementById("enquiry-name").value.trim(),
-        email: document.getElementById("enquiry-email").value.trim(),
-        phone: document.getElementById("enquiry-phone").value.trim(),
-        course: enquiryCourse.value,
-        message: enquiryMessage.value.trim()
+    const enquiryPurpose = document.getElementById("enquiry-purpose");
+    const enquiryCourse = document.getElementById("enquiry-course");
+    const enquiryEmail = document.getElementById("enquiry-email");
+    const enquiryPhone = document.getElementById("enquiry-phone");
+    const enquiryName = document.getElementById("enquiry-name");
+    const enquirySubmit = document.getElementById("enquiry-submit");
+    const submissionFrame = document.getElementById("submission-frame");
+    const emailRequiredMarker = document.getElementById("email-required-marker");
+    const purposeFields = [...document.querySelectorAll("[data-purpose-fields]")];
+    const successPanel = document.getElementById("enquiry-success");
+    const successMessage = document.getElementById("enquiry-success-message");
+    const successWhatsApp = document.getElementById("success-whatsapp");
+    let isSubmitting = false;
+    let activeSubmissionId = "";
+    let activePayloadSignature = "";
+    let activeRequestPayload = null;
+    let responseTimer = 0;
+    let transportForm = null;
+    let turnstileToken = "";
+    let turnstileWidgetId = null;
+
+    const courseNames = [...document.querySelectorAll(".catalogue-card h4")]
+      .map((heading) => heading.textContent.trim())
+      .filter(Boolean);
+    courseNames.forEach((courseName) => {
+      const option = document.createElement("option");
+      option.value = courseName;
+      option.textContent = courseName;
+      enquiryCourse.append(option);
+    });
+
+    function setFormStatus(message, state) {
+      enquiryStatus.textContent = message;
+      enquiryStatus.dataset.state = state;
+    }
+
+    function updatePurposeFields() {
+      const purpose = enquiryPurpose.value;
+      purposeFields.forEach((fieldset) => {
+        const isActive = fieldset.dataset.purposeFields === purpose;
+        fieldset.hidden = !isActive;
+        fieldset.querySelectorAll("[data-required]").forEach((field) => {
+          field.required = isActive;
+        });
+      });
+      const requiresEmail = purpose === "student_registration";
+      enquiryEmail.required = requiresEmail;
+      enquiryEmail.setAttribute("aria-required", String(requiresEmail));
+      emailRequiredMarker.hidden = !requiresEmail;
+    }
+    enquiryPurpose.addEventListener("change", updatePurposeFields);
+    updatePurposeFields();
+
+    function setMinimumDate(input) {
+      const today = new Date();
+      today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      input.min = today.toISOString().slice(0, 10);
+    }
+    setMinimumDate(document.getElementById("demo-date"));
+    setMinimumDate(document.getElementById("joining-date"));
+
+    function initializeTurnstile() {
+      if (!ENQUIRY_CONFIG.submissionEndpoint || !ENQUIRY_CONFIG.turnstileSiteKey) return;
+      document.getElementById("turnstile-container").hidden = false;
+      const renderWidget = () => {
+        if (!window.turnstile || turnstileWidgetId !== null) return;
+        turnstileWidgetId = window.turnstile.render("#turnstile-widget", {
+          sitekey: ENQUIRY_CONFIG.turnstileSiteKey,
+          callback: (token) => { turnstileToken = token; },
+          "expired-callback": () => { turnstileToken = ""; },
+          "error-callback": () => { turnstileToken = ""; }
+        });
       };
+      if (window.turnstile) {
+        renderWidget();
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = renderWidget;
+      script.onerror = () => setFormStatus("Spam protection could not load. Use WhatsApp or email instead.", "error");
+      document.head.append(script);
     }
-    function formatEnquiry(fields) {
-      return [
-        "Hello Shru CAD & BIM Academy, I would like to enquire about a course.",
-        `Name: ${fields.name}`,
-        `Email: ${fields.email}`,
-        `Phone: ${fields.phone}`,
-        `Course: ${fields.course}`,
-        `Enquiry: ${fields.message}`
-      ].join("\n");
-    }
-    document.querySelectorAll("[data-whatsapp]").forEach((button) => {
-      button.addEventListener("click", (event) => {
-        event.preventDefault();
-        const isFormEnquiry = button.id === "whatsapp-enquiry";
-        if (isFormEnquiry && !enquiryForm.reportValidity()) return;
-        const phone = WHATSAPP_PHONE.replace(/\D/g, "");
-        const course = button.dataset.course || enquiryCourse.value;
-        const message = isFormEnquiry
-          ? formatEnquiry(getEnquiryFields())
-          : `Hello Shru CAD & BIM Academy, I am interested in the ${course} course. ${enquiryMessage.value.trim()}`;
-        const whatsappWindow = window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-        if (isFormEnquiry) {
-          enquiryStatus.textContent = whatsappWindow
-            ? "WhatsApp opened with your enquiry. Review it and send it there."
-            : "WhatsApp could not be opened. Please allow pop-ups or contact the academy by phone.";
+    initializeTurnstile();
+
+    document.querySelectorAll('a[href="#enquiry"][data-enquiry-purpose]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if ([...enquiryPurpose.options].some((option) => option.value === link.dataset.enquiryPurpose)) {
+          enquiryPurpose.value = link.dataset.enquiryPurpose;
+          updatePurposeFields();
+        }
+        if (link.dataset.course) {
+          const matchingCourse = [...enquiryCourse.options].find((option) => option.value === link.dataset.course);
+          if (matchingCourse) enquiryCourse.value = matchingCourse.value;
+        } else {
+          enquiryCourse.value = "";
         }
       });
+    });
+
+    function validateCustomFields() {
+      enquiryName.setCustomValidity(enquiryName.value.trim() ? "" : "Enter your full name.");
+      const phone = enquiryPhone.value.trim();
+      const digits = phone.replace(/\D/g, "");
+      const validInternationalPhone = /^\+\s*[1-9][0-9\s()-]*$/.test(phone) && digits.length >= 8 && digits.length <= 15;
+      enquiryPhone.setCustomValidity(validInternationalPhone ? "" : "Enter a valid mobile number with country code, such as +91 94292 32310.");
+    }
+
+    function validateForm() {
+      validateCustomFields();
+      return enquiryForm.reportValidity();
+    }
+
+    function getActiveDetails() {
+      const activeGroup = purposeFields.find((fieldset) => !fieldset.hidden);
+      if (!activeGroup) return {};
+      const details = {};
+      activeGroup.querySelectorAll("input, select, textarea").forEach((field) => {
+        if (!field.name) return;
+        details[field.name] = field.type === "checkbox" ? field.checked : field.value.trim();
+      });
+      return details;
+    }
+
+    function getSubmissionPayload() {
+      return {
+        purpose: enquiryPurpose.value,
+        fullName: enquiryName.value.trim(),
+        mobile: enquiryPhone.value.trim(),
+        email: enquiryEmail.value.trim(),
+        course: enquiryCourse.value,
+        details: getActiveDetails(),
+        website: document.getElementById("enquiry-website").value.trim(),
+        turnstileToken
+      };
+    }
+
+    function getSubmissionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+      const bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function buildWhatsAppMessage(payload) {
+      const purposeLabel = enquiryPurpose.selectedOptions[0].textContent;
+      const detailLines = Object.entries(payload.details)
+        .map(([key, value]) => `${key}: ${value || "Not provided"}`);
+      return [
+        "Hello Shru CAD & BIM Academy,",
+        `Request: ${purposeLabel}`,
+        `Course: ${payload.course}`,
+        `Name: ${payload.fullName}`,
+        `Mobile: ${payload.mobile}`,
+        `Email: ${payload.email || "Not provided"}`,
+        ...detailLines
+      ].join("\n");
+    }
+
+    function getWhatsAppUrl(payload) {
+      const phone = String(ENQUIRY_CONFIG.whatsappPhone || "").replace(/\D/g, "");
+      return `https://wa.me/${phone}?text=${encodeURIComponent(buildWhatsAppMessage(payload))}`;
+    }
+
+    function formatEmailBody(payload) {
+      return buildWhatsAppMessage(payload);
+    }
+
+    function openWhatsApp(payload) {
+      const url = getWhatsAppUrl(payload);
+      if (!ENQUIRY_CONFIG.whatsappPhone) {
+        setFormStatus("WhatsApp is not configured. Please email the academy directly.", "error");
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+      setFormStatus("A prefilled WhatsApp message is ready. Review and send it in WhatsApp; this does not submit the website form.", "idle");
+    }
+
+    document.getElementById("whatsapp-enquiry").addEventListener("click", () => {
+      if (validateForm()) openWhatsApp(getSubmissionPayload());
+    });
+
+    document.getElementById("email-enquiry").addEventListener("click", () => {
+      if (!validateForm()) return;
+      const payload = getSubmissionPayload();
+      const subject = `${enquiryPurpose.selectedOptions[0].textContent}: ${payload.course}`;
+      const mailto = `mailto:${ENQUIRY_CONFIG.academyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatEmailBody(payload))}`;
+      setFormStatus("Opening an email draft. Review and send it in your email app; this does not submit the website form.", "idle");
+      window.location.href = mailto;
+    });
+
+    function setSubmitting(isBusy) {
+      isSubmitting = isBusy;
+      enquiryForm.setAttribute("aria-busy", String(isBusy));
+      enquiryForm.querySelectorAll("input, select, textarea, button").forEach((control) => {
+        control.disabled = isBusy;
+      });
+      enquirySubmit.textContent = isBusy ? "Submitting…" : "Submit Enquiry";
+    }
+
+    function resetTurnstile() {
+      turnstileToken = "";
+      if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+    }
+
+    function removeTransportForm() {
+      if (transportForm) {
+        transportForm.remove();
+        transportForm = null;
+      }
+    }
+
+    function handleSubmissionResponse(event) {
+      const response = event.data;
+      if (event.source !== submissionFrame.contentWindow ||
+          event.origin !== ENQUIRY_CONFIG.responseOrigin ||
+          !response ||
+          response.type !== "shru-enquiry-response" ||
+          response.submissionId !== activeSubmissionId) return;
+
+      window.clearTimeout(responseTimer);
+      removeTransportForm();
+      setSubmitting(false);
+      if (response.ok === true) {
+        successMessage.textContent = response.message || "Your enquiry was recorded and the academy was notified.";
+        successWhatsApp.href = getWhatsAppUrl(activeRequestPayload);
+        successPanel.hidden = false;
+        enquirySubmit.disabled = true;
+        setFormStatus("Submission confirmed by the academy backend.", "success");
+        enquiryForm.dataset.completed = "true";
+        return;
+      }
+
+      const message = response.recorded === true
+        ? "Your details were recorded, but the academy notification did not complete. Please contact the academy directly."
+        : response.message || "The backend could not confirm submission. Your details have not been confirmed as received.";
+      setFormStatus(message, "error");
+      resetTurnstile();
+    }
+    window.addEventListener("message", handleSubmissionResponse);
+
+    function submitToBackend(payload) {
+      if (!ENQUIRY_CONFIG.submissionEndpoint) {
+        setFormStatus("Online submission is not configured yet, so your details were not sent. Use WhatsApp or create an email draft instead.", "error");
+        return;
+      }
+      if (!ENQUIRY_CONFIG.turnstileSiteKey || !turnstileToken) {
+        setFormStatus("Spam protection is not configured or completed. Your details were not sent; use WhatsApp or email instead.", "error");
+        return;
+      }
+      let endpoint;
+      try {
+        endpoint = new URL(ENQUIRY_CONFIG.submissionEndpoint);
+      } catch {
+        setFormStatus("The enquiry backend URL is invalid. Your details were not sent; please contact the academy directly.", "error");
+        return;
+      }
+      const localDevelopmentEndpoint = endpoint.protocol === "http:" &&
+        (endpoint.hostname === "localhost" || endpoint.hostname === "127.0.0.1");
+      if ((endpoint.protocol !== "https:" && !localDevelopmentEndpoint) || !ENQUIRY_CONFIG.responseOrigin) {
+        setFormStatus("The enquiry backend must use HTTPS and a configured response origin. Your details were not sent.", "error");
+        return;
+      }
+
+      const signature = JSON.stringify(Object.assign({}, payload, { turnstileToken: "" }));
+      if (signature !== activePayloadSignature) {
+        activePayloadSignature = signature;
+        activeSubmissionId = getSubmissionId();
+      }
+      const requestPayload = Object.assign({}, payload, {
+        submissionId: activeSubmissionId,
+        submittedAt: new Date().toISOString()
+      });
+      activeRequestPayload = requestPayload;
+      const transport = document.createElement("form");
+      transport.method = "post";
+      transport.action = endpoint.href;
+      transport.target = submissionFrame.name;
+      transport.enctype = "application/x-www-form-urlencoded";
+      transport.hidden = true;
+      const payloadField = document.createElement("input");
+      payloadField.type = "hidden";
+      payloadField.name = "payload";
+      payloadField.value = JSON.stringify(requestPayload);
+      transport.append(payloadField);
+      document.body.append(transport);
+      transportForm = transport;
+
+      setSubmitting(true);
+      setFormStatus("Sending your request securely…", "idle");
+      responseTimer = window.setTimeout(() => {
+        removeTransportForm();
+        setSubmitting(false);
+        resetTurnstile();
+        setFormStatus("No confirmation arrived from the backend. Your request is not confirmed as received; retry or contact the academy by WhatsApp/email.", "error");
+      }, ENQUIRY_CONFIG.responseTimeoutMs);
+      try {
+        transport.submit();
+      } catch {
+        window.clearTimeout(responseTimer);
+        removeTransportForm();
+        setSubmitting(false);
+        resetTurnstile();
+        setFormStatus("The request could not be sent. Your details were not confirmed as received.", "error");
+      }
+    }
+
+    enquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (isSubmitting || enquiryForm.dataset.completed === "true") return;
+      if (!validateForm()) return;
+      submitToBackend(getSubmissionPayload());
     });
     const lightbox = document.getElementById("project-lightbox");
     const lightboxTitle = document.getElementById("lightbox-title");
@@ -790,15 +1265,6 @@
       });
     });
     document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
-    enquiryForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!enquiryForm.reportValidity()) return;
-      const fields = getEnquiryFields();
-      const subject = `Course enquiry: ${fields.course}`;
-      const mailto = `mailto:shrucadbimacademy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatEnquiry(fields))}`;
-      enquiryStatus.textContent = "Opening an email draft. Review and send it in your email app.";
-      window.location.href = mailto;
-    });
   </script>
 </body>
 </html>
