@@ -122,7 +122,7 @@
     .hero-visual svg > rect:first-of-type, .project-image svg > rect:first-of-type { fill: var(--navy); stroke: var(--navy-soft); }
     .hero-visual svg [stroke="#d7b65a"], .project-image svg [stroke="#d7b65a"] { stroke: var(--gold); }
     .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; color: var(--navy); background: var(--white); font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; color: var(--navy); background: var(--white); font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
     .button:hover { text-decoration: underline; }
     .button-primary { border-color: var(--gold); color: var(--navy); background: var(--gold); }
     .button-primary:hover { border-color: #d99b00; background: #d99b00; }
@@ -151,7 +151,7 @@
     .catalogue-card .eyebrow { margin-bottom: 8px; color: #806000; font-size: .68rem; }
     .course-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
     .course-chip { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; color: var(--muted); background: var(--pale); font-size: .82rem; font-weight: 700; }
-    .catalogue-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-weight: 800; text-decoration: none; }
+    .catalogue-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; border: 0; padding: 0; color: var(--blue-dark); background: transparent; font: inherit; font-weight: 800; text-align: left; text-decoration: none; cursor: pointer; }
     .catalogue-actions { display: grid; justify-items: start; gap: 12px; }
     .catalogue-note { margin: 22px 0 0; color: var(--muted); font-size: .94rem; }
     .method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -181,7 +181,8 @@
     .faq-list details[open] summary::after { content: "−"; }
     .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
-    .project-image { display: block; width: 100%; padding: 0; border: 0; background: var(--navy); cursor: zoom-in; }
+    .project-image { display: block; width: 100%; aspect-ratio: 5 / 3; overflow: hidden; padding: 0; border: 0; background: var(--white); cursor: zoom-in; }
+    .project-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .project-image svg { display: block; width: 100%; height: auto; }
     .project-text { padding: 18px; }
     .project-text p { color: var(--muted); }
@@ -224,6 +225,7 @@
     dialog::backdrop { background: rgba(2,6,23,.82); }
     .lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 4px 12px; }
     .lightbox-stage svg { display: block; width: 100%; height: auto; max-height: 72vh; }
+    .lightbox-stage img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; margin-inline: auto; object-fit: contain; }
     .site-footer { padding-block: 24px; color: #d7e9f5; background: linear-gradient(135deg, var(--navy), var(--navy-soft)); }
     .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 32px 48px; }
     .footer-grid h2 { margin: 0 0 14px; color: var(--white); font-size: 1.05rem; letter-spacing: 0; }
@@ -234,7 +236,7 @@
     .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; padding: 0; list-style: none; }
     .footer-actions { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; }
     .footer-actions h2 { margin-bottom: 0; }
-    .footer-action-link { display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 9px 13px; font-weight: 700; text-decoration: none; }
+    .footer-action-link { display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 9px 13px; color: #e2e8f0; background: transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
     .footer-action-primary { border-color: var(--gold); color: var(--navy) !important; background: var(--gold); }
     .footer-copy { grid-column: 1 / -1; margin: 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); color: #d7e9f5; font-size: .9rem; }
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -339,8 +341,8 @@
           <h1>Practical <span class="accent">CAD &amp; BIM</span> skills for the drawings and models industry actually uses.</h1>
           <p class="hero-copy">Live, project-based online training in AutoCAD, SolidWorks, ANSYS FEA and Revit MEP — one focused hour a day, taught in Hindi, Gujarati or English.</p>
           <div class="button-row">
-            <a class="button button-primary" href="#courses">Explore Courses</a>
-            <a class="button button-dark-outline" href="#enquiry" data-enquiry-purpose="book_demo">Book a Demo</a>
+            <button class="button button-primary" type="button" data-scroll-target="#courses">Explore Courses</button>
+            <button class="button button-dark-outline" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="book_demo">Book a Demo</button>
           </div>
           <ul class="hero-points">
             <li>1 lecture a day · 1 hour</li>
@@ -372,10 +374,9 @@
       </div>
       <div class="container about-benefits">
         <article class="about-benefit"><h3>Online batch</h3><p>One live lecture per day, one hour per lecture, plus a separate doubt-solving session.</p></article>
-        <article class="about-benefit"><h3>One-to-one batch</h3><p>Prefer individual attention? A one-to-one batch is available for every course.</p><a class="catalogue-link" href="#enquiry" data-enquiry-purpose="one_to_one_training">Ask about one-to-one training <span aria-hidden="true">→</span></a></article>
+        <article class="about-benefit"><h3>One-to-one batch</h3><p>Prefer individual attention? A one-to-one batch is available for every course.</p><button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="one_to_one_training">Ask about one-to-one training <span aria-hidden="true">→</span></button></article>
         <article class="about-benefit"><h3>Course duration</h3><p>Duration varies by course - from 30 days for AutoCAD to 3.5 months for SolidWorks Complete.</p></article>
       </div>
-      <div class="container"><a class="about-catalogue-link" href="#courses">COURSE CATALOGUE</a></div>
     </section>
 
     <section class="section section-pale" id="courses">
@@ -397,8 +398,8 @@
                   <div class="course-chip-row"><span class="course-chip">Live online</span><span class="course-chip">Beginner to intermediate</span><span class="course-chip">10 students per batch</span></div>
                 </div>
                 <div class="catalogue-actions">
-                  <a class="button button-primary" href="#course-details">View course details</a>
-                  <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">Join the first batch <span aria-hidden="true">→</span></a>
+                  <button class="button button-primary" type="button" data-scroll-target="#course-details">View course details</button>
+                  <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">Join the first batch <span aria-hidden="true">→</span></button>
                 </div>
               </article>
             </div>
@@ -412,21 +413,21 @@
                 <h4>Revit MEP Plumbing</h4>
                 <p>Model plumbing systems with fixtures, pipe routing, schedules and coordinated documentation.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP Plumbing">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP Plumbing">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">BIM · HVAC</p>
                 <h4>Revit MEP HVAC</h4>
                 <p>Work with HVAC equipment, duct systems, fittings, schedules and coordinated documentation.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP HVAC">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="Revit MEP HVAC">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">BIM · Coordination</p>
                 <h4>Navisworks Manage – BIM Coordination</h4>
                 <p>Learn model aggregation, selection tree workflows, clash detection and grouping, viewpoints and clash reporting.</p>
                 <div class="course-chip-row"><span class="course-chip">1 month</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="Navisworks Manage – BIM Coordination">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="Navisworks Manage – BIM Coordination">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
             </div>
           </section>
@@ -439,21 +440,21 @@
                 <h4>SolidWorks Foundation</h4>
                 <p>Build foundational mechanical design skills through practical SolidWorks course work.</p>
                 <div class="course-chip-row"><span class="course-chip">2 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Foundation">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Foundation">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">Mechanical design</p>
                 <h4>SolidWorks Advanced</h4>
                 <p>Continue into advanced mechanical design workflows and practical project work.</p>
                 <div class="course-chip-row"><span class="course-chip">2 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Advanced">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="SolidWorks Advanced">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
               <article class="catalogue-card">
                 <p class="eyebrow">Engineering simulation</p>
                 <h4>ANSYS FEA</h4>
                 <p>Explore finite element analysis training and the existing ANSYS course syllabus.</p>
                 <div class="course-chip-row"><span class="course-chip">1.5 months</span></div>
-                <a class="catalogue-link" href="#enquiry" data-enquiry-purpose="course_information" data-course="ANSYS FEA">Ask about this course <span aria-hidden="true">→</span></a>
+                <button class="catalogue-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="ANSYS FEA">Ask about this course <span aria-hidden="true">→</span></button>
               </article>
             </div>
           </section>
@@ -476,8 +477,8 @@
             <div class="meta-card"><strong>Software Requirements</strong><span>AutoCAD version and system requirements to be confirmed</span></div>
           </div>
           <div class="button-row">
-            <a class="button button-primary" href="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">JOIN THE FIRST AUTOCAD BATCH</a>
-            <a class="button button-dark-outline" href="#enquiry" data-enquiry-purpose="course_information" data-course="AutoCAD 2D Drafting &amp; Design">Enquire about AutoCAD</a>
+            <button class="button button-primary" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="student_registration" data-course="AutoCAD 2D Drafting &amp; Design">JOIN THE FIRST AUTOCAD BATCH</button>
+            <button class="button button-dark-outline" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="course_information" data-course="AutoCAD 2D Drafting &amp; Design">Enquire about AutoCAD</button>
           </div>
         </div>
         <div class="hero-visual">
@@ -537,13 +538,13 @@
 
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow">Practical project gallery</p><h2>Illustrative drafting exercises</h2><p class="copy-muted">These original diagrams are demonstration samples, not student project claims. Select a drawing to enlarge it.</p></div>
+        <div class="section-heading"><p class="eyebrow">Drafting experience</p><h2>Real engineering drawings</h2><p class="copy-muted">Real reference drawings for mechanical, civil and architectural drafting. These are not student project claims. Select an image to enlarge it.</p></div>
         <div class="project-grid">
-          <article class="project-card"><button class="project-image" type="button" data-lightbox="Mechanical component drawing"><svg viewBox="0 0 500 300" role="img" aria-label="Illustrative mechanical plate drawing with four holes and dimensions"><rect width="500" height="300" fill="#111c32"/><g fill="none" stroke="#55b9b1" stroke-width="2"><rect x="105" y="75" width="290" height="150"/><circle cx="145" cy="115" r="15"/><circle cx="355" cy="115" r="15"/><circle cx="145" cy="185" r="15"/><circle cx="355" cy="185" r="15"/><path d="M105 55v-18m290 18v-18m-290 10h290M85 75H65m20 150H65M75 75v150"/></g><text x="218" y="32" fill="#e2e8f0" font-size="13">290 mm</text><text x="28" y="160" fill="#e2e8f0" font-size="12" transform="rotate(-90 28 160)">150 mm</text></svg></button><div class="project-text"><h3>Mechanical Component Drawing</h3><p>Illustrative plate geometry with holes and dimension references.</p><span class="skill-label">Skills: geometry, circles, dimensions, precision</span></div></article>
-          <article class="project-card"><button class="project-image" type="button" data-lightbox="Engineering drawing with dimensions"><svg viewBox="0 0 500 300" role="img" aria-label="Illustrative stepped engineering profile with dimensions"><rect width="500" height="300" fill="#111c32"/><path d="M95 220V145h75V95h95V65h140v155z" fill="none" stroke="#55b9b1" stroke-width="2"/><path d="M95 265h310M62 65v155" stroke="#d7b65a"/><text x="226" y="286" fill="#e2e8f0" font-size="12">310 mm</text><text x="260" y="48" fill="#e2e8f0" font-size="12">PROFILE VIEW</text></svg></button><div class="project-text"><h3>Engineering Drawing with Dimensions</h3><p>Illustrative stepped profile with clear dimension placement.</p><span class="skill-label">Skills: linework, coordinates, dimensioning</span></div></article>
-          <article class="project-card"><button class="project-image" type="button" data-lightbox="Mechanical assembly drawing"><svg viewBox="0 0 500 300" role="img" aria-label="Illustrative assembly drawing with separated component outlines"><rect width="500" height="300" fill="#111c32"/><g fill="none" stroke="#55b9b1" stroke-width="2"><rect x="80" y="112" width="105" height="74"/><circle cx="132" cy="149" r="22"/><path d="M200 149h47m0-16 14 16-14 16"/><rect x="277" y="105" width="74" height="88"/><circle cx="314" cy="149" r="24"/></g><g fill="#e2e8f0" font-size="13"><text x="93" y="216">PART A</text><text x="285" y="216">PART B</text></g></svg></button><div class="project-text"><h3>Mechanical Assembly Drawing</h3><p>Illustrative component outlines arranged for an assembly exercise.</p><span class="skill-label">Skills: blocks, alignment, drawing organization</span></div></article>
-          <article class="project-card"><button class="project-image" type="button" data-lightbox="Residential floor plan"><svg viewBox="0 0 500 300" role="img" aria-label="Illustrative residential floor plan with room labels"><rect width="500" height="300" fill="#111c32"/><g fill="none" stroke="#55b9b1" stroke-width="4"><rect x="85" y="55" width="330" height="190"/><path d="M255 55v190M85 155h170M330 55v75h85M330 130v115"/></g><g fill="#e2e8f0" font-size="13"><text x="145" y="115">ROOM 1</text><text x="285" y="104">ROOM 2</text><text x="145" y="205">LIVING</text><text x="350" y="195">KITCHEN</text></g></svg></button><div class="project-text"><h3>Residential Floor Plan</h3><p>Illustrative room layout for plan drafting and annotation practice.</p><span class="skill-label">Skills: polylines, offsets, layers, annotation</span></div></article>
-          <article class="project-card"><button class="project-image" type="button" data-lightbox="Professional engineering drawing sheet"><svg viewBox="0 0 500 300" role="img" aria-label="Illustrative engineering drawing sheet with multiple views and title block"><rect width="500" height="300" fill="#111c32"/><rect x="32" y="26" width="436" height="248" fill="none" stroke="#55b9b1" stroke-width="2"/><g fill="none" stroke="#55b9b1"><rect x="55" y="48" width="180" height="95"/><circle cx="330" cy="95" r="42"/><rect x="55" y="166" width="180" height="80"/><path d="M270 166h170v80H270zM270 205h170M355 166v80"/></g><g fill="#e2e8f0" font-size="11"><text x="278" y="190">DRAWING TITLE</text><text x="278" y="229">SCALE / DATE / SHEET</text></g></svg></button><div class="project-text"><h3>Professional Engineering Drawing Sheet</h3><p>Illustrative sheet composition with drawing views and a title block.</p><span class="skill-label">Skills: layout, viewports, plotting, PDF export</span></div></article>
+          <article class="project-card"><button class="project-image" type="button" data-lightbox="Mechanical drafting reference"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/1845_mechanical_drawing_of_the_Megaskop_Panoramic_Camera_by_Fr%C3%A9d%C3%A9ric_Martens.jpg/960px-1845_mechanical_drawing_of_the_Megaskop_Panoramic_Camera_by_Fr%C3%A9d%C3%A9ric_Martens.jpg" alt="Mechanical drafting reference with component outlines and multiple views" loading="lazy" decoding="async"></button><div class="project-text"><h3>Mechanical Drafting</h3><p>Reference for studying component outlines, multiple views and technical linework.</p><a class="skill-label" href="https://commons.wikimedia.org/wiki/File:1845_mechanical_drawing_of_the_Megaskop_Panoramic_Camera_by_Fr%C3%A9d%C3%A9ric_Martens.jpg" target="_blank" rel="noopener noreferrer">Source: Frédéric Martens · CC0</a></div></article>
+          <article class="project-card"><button class="project-image" type="button" data-lightbox="Mechanical component drafting reference"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Locomotive_crank_axle_%28drawing%29.jpg" alt="Mechanical drawing showing an axle and wheelset" loading="lazy" decoding="async"></button><div class="project-text"><h3>Mechanical Component Drafting</h3><p>Reference for component shapes, alignment and mechanical drawing practice.</p><a class="skill-label" href="https://commons.wikimedia.org/wiki/File:Locomotive_crank_axle_(drawing).jpg" target="_blank" rel="noopener noreferrer">Source: SCHolar44 · CC0</a></div></article>
+          <article class="project-card"><button class="project-image" type="button" data-lightbox="Mechanical general arrangement reference"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/General_arrangement_drawing_--_Commonwealth_Railways_NSU_class_diesel-electric_locomotive.png/960px-General_arrangement_drawing_--_Commonwealth_Railways_NSU_class_diesel-electric_locomotive.png" alt="General arrangement drawing showing side and layout views of mechanical equipment" loading="lazy" decoding="async"></button><div class="project-text"><h3>Mechanical General Arrangement</h3><p>Reference for equipment layouts, side elevations and general arrangement drawings.</p><a class="skill-label" href="https://commons.wikimedia.org/wiki/File:General_arrangement_drawing_--_Commonwealth_Railways_NSU_class_diesel-electric_locomotive.png" target="_blank" rel="noopener noreferrer">Source: Commonwealth Railways · Public domain</a></div></article>
+          <article class="project-card"><button class="project-image" type="button" data-lightbox="Civil and architectural floor plan reference"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Architectural_floor_plan_of_the_Kamala_Narayana_temple%2C_Degaon_Karnataka.jpg/960px-Architectural_floor_plan_of_the_Kamala_Narayana_temple%2C_Degaon_Karnataka.jpg" alt="Architectural floor plan showing spaces and structural outlines" loading="lazy" decoding="async"></button><div class="project-text"><h3>Civil &amp; Architectural Floor Plans</h3><p>Reference for floor-plan layouts, space planning and structural outlines.</p><a class="skill-label" href="https://commons.wikimedia.org/wiki/File:Architectural_floor_plan_of_the_Kamala_Narayana_temple,_Degaon_Karnataka.jpg" target="_blank" rel="noopener noreferrer">Source: Ms Sarah Welch · CC0</a></div></article>
+          <article class="project-card"><button class="project-image" type="button" data-lightbox="Architectural floor plan reference"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Equitable_seventh_floor_plan.png" alt="Architectural floor plan showing an office layout" loading="lazy" decoding="async"></button><div class="project-text"><h3>Architectural Drafting</h3><p>Reference for building layouts, room arrangement and architectural plan reading.</p><a class="skill-label" href="https://commons.wikimedia.org/wiki/File:Equitable_seventh_floor_plan.png" target="_blank" rel="noopener noreferrer">Source: Ernest R. Graham · Public domain</a></div></article>
         </div>
       </div>
     </section>
@@ -853,7 +854,7 @@
           <p class="form-status" id="enquiry-status" role="status" aria-live="polite" data-state="idle"></p>
           <div class="enquiry-success" id="enquiry-success" role="status" hidden>
             <p id="enquiry-success-message"></p>
-            <a class="button button-dark-outline" id="success-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Continue in WhatsApp</a>
+            <button class="button button-dark-outline" id="success-whatsapp" type="button">Continue in WhatsApp</button>
           </div>
         </form>
         <iframe id="submission-frame" name="submission-frame" title="Enquiry submission response" hidden></iframe>
@@ -892,8 +893,8 @@
       </nav>
       <div class="footer-actions">
         <h2>Explore</h2>
-        <a class="footer-action-link footer-action-primary" href="#courses">View all courses</a>
-        <a class="footer-action-link" href="#enquiry" data-enquiry-purpose="batch_availability">Enquire about a batch</a>
+        <button class="footer-action-link footer-action-primary" type="button" data-scroll-target="#courses">View all courses</button>
+        <button class="footer-action-link" type="button" data-scroll-target="#enquiry" data-enquiry-purpose="batch_availability">Enquire about a batch</button>
       </div>
       <p class="footer-copy">© 2026 Shru CAD &amp; BIM Academy</p>
     </div>
@@ -1020,18 +1021,23 @@
     }
     initializeTurnstile();
 
-    document.querySelectorAll('a[href="#enquiry"][data-enquiry-purpose]').forEach((link) => {
-      link.addEventListener("click", () => {
-        if ([...enquiryPurpose.options].some((option) => option.value === link.dataset.enquiryPurpose)) {
-          enquiryPurpose.value = link.dataset.enquiryPurpose;
+    document.querySelectorAll("button[data-scroll-target]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.enquiryPurpose &&
+            [...enquiryPurpose.options].some((option) => option.value === button.dataset.enquiryPurpose)) {
+          enquiryPurpose.value = button.dataset.enquiryPurpose;
           updatePurposeFields();
         }
-        if (link.dataset.course) {
-          const matchingCourse = [...enquiryCourse.options].find((option) => option.value === link.dataset.course);
+        if (button.dataset.course) {
+          const matchingCourse = [...enquiryCourse.options].find((option) => option.value === button.dataset.course);
           if (matchingCourse) enquiryCourse.value = matchingCourse.value;
-        } else {
+        } else if (button.dataset.enquiryPurpose) {
           enquiryCourse.value = "";
         }
+        const target = document.querySelector(button.dataset.scrollTarget);
+        if (!target) return;
+        window.location.hash = button.dataset.scrollTarget;
+        target.scrollIntoView();
       });
     });
 
@@ -1117,6 +1123,10 @@
       if (validateForm()) openWhatsApp(getSubmissionPayload());
     });
 
+    successWhatsApp.addEventListener("click", () => {
+      window.open(successWhatsApp.dataset.url, "_blank", "noopener,noreferrer");
+    });
+
     document.getElementById("email-enquiry").addEventListener("click", () => {
       if (!validateForm()) return;
       const payload = getSubmissionPayload();
@@ -1160,7 +1170,7 @@
       setSubmitting(false);
       if (response.ok === true) {
         successMessage.textContent = response.message || "Your enquiry was recorded and the academy was notified.";
-        successWhatsApp.href = getWhatsAppUrl(activeRequestPayload);
+        successWhatsApp.dataset.url = getWhatsAppUrl(activeRequestPayload);
         successPanel.hidden = false;
         enquirySubmit.disabled = true;
         setFormStatus("Submission confirmed by the academy backend.", "success");
@@ -1256,9 +1266,13 @@
     }, true);
     document.querySelectorAll("[data-lightbox]").forEach((button) => {
       button.addEventListener("click", () => {
-        const drawing = button.querySelector("svg").cloneNode(true);
+        const drawing = button.querySelector("img, svg").cloneNode(true);
         const title = button.dataset.lightbox;
-        drawing.setAttribute("aria-label", title);
+        if (drawing instanceof SVGElement) {
+          drawing.setAttribute("aria-label", title);
+        } else {
+          drawing.alt = title;
+        }
         lightboxTitle.textContent = title;
         lightboxStage.replaceChildren(drawing);
         lightbox.showModal();
